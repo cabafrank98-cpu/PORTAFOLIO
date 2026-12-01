@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Sazón de Mama Lucha</title>
+<meta name="description" content="Comida típica ecuatoriana en Guayaquil: encebollado, bolones y secos. Pide por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a family restaurant of Ecuadorian food in Guayaquil
+   IDEA a hand-painted picantería sign: thick lettering, sunny yellow, red and green
+   PICTURE a steaming bowl of encebollado with a bolón and a lime, steam rising
+   COLOUR yellow ground, brown ink, chili red, plantain green, white
+   TYPE Lilita One display + Nunito text
+   LAYOUT laptop: name and buttons left, bowl right; phone: name, bowl, buttons */
+:root{color-scheme:light;--sun:#ffc914;--ink:#2b1608;--red:#e4432e;--green:#2f7a3d;--paper:#fffdf6;--soft:#fff4c7;--ease:cubic-bezier(.2,.9,.2,1.2)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Nunito",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,100px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Lilita One",sans-serif;font-weight:400;line-height:1;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(40px,6vw,72px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;font-weight:900;text-decoration:none;border:3px solid var(--ink);transition:transform .25s var(--ease)}
+.btn:hover{transform:translateY(-3px) rotate(-2deg)}
+.btn.red{background:var(--red);color:#fff}
+.btn.white{background:#fff;color:var(--ink)}
+nav{background:var(--ink);color:var(--sun);padding:12px max(5vw,16px)}
+nav .wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+nav b{font:400 22px "Lilita One",sans-serif}
+nav ul{display:flex;gap:20px;list-style:none;margin:0 0 0 auto;padding:0;font-weight:700}
+nav a{text-decoration:none}
+.hero{background:var(--sun);overflow:hidden;position:relative}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 75% 55%,rgba(255,255,255,.25) 0 8deg,transparent 8deg 16deg);animation:turn 60s linear infinite;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.kick{display:inline-block;background:var(--green);color:#fff;font-weight:900;padding:6px 16px;border-radius:999px;transform:rotate(-3deg);animation:pop .6s .1s var(--ease) both}
+.hero h1{font-size:clamp(56px,8.4vw,118px);margin:18px 0 0;color:var(--ink)}
+.hero h1 span{display:block;animation:drop .8s var(--ease) both}
+.hero h1 span:nth-child(2){color:var(--red);animation-delay:.12s}
+.hero p{font-size:clamp(18px,1.7vw,21px);max-width:26em;margin:20px 0 28px;animation:fade .7s .4s both}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;animation:fade .7s .55s both}
+.info{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:22px;font-weight:700;font-size:15px;animation:fade .7s .7s both}
+.bowl{width:100%;max-width:560px;justify-self:center;animation:pop .9s .2s var(--ease) both}
+.bowl svg{width:100%;height:auto;overflow:visible}
+.steam{animation:steam 3s ease-in-out infinite;opacity:0}
+.steam.s2{animation-delay:1s}.steam.s3{animation-delay:2s}
+.lime{transform-box:fill-box;transform-origin:center;animation:wobble 3s ease-in-out infinite}
+.strip{background:var(--red);color:#fff;overflow:hidden;padding:14px 0;border-block:3px solid var(--ink)}
+.strip .t{display:flex;width:max-content;animation:scroll 24s linear infinite}
+.strip span{font:400 clamp(22px,3vw,34px) "Lilita One",sans-serif;padding-right:36px;white-space:nowrap}
+.strip span::after{content:"★";padding-left:36px;color:var(--sun)}
+.menu .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{font:900 16px "Nunito",sans-serif;min-height:44px;padding:0 20px;border-radius:999px;border:3px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;transition:transform .2s var(--ease)}
+.tabs button:hover{transform:translateY(-2px)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--sun)}
+.dishes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.dish{background:#fff;border:3px solid var(--ink);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:8px;animation:card .5s var(--ease) both;box-shadow:6px 6px 0 var(--ink)}
+.dish .top{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.dish h3{font-size:24px}
+.dish .p{font:400 24px "Lilita One",sans-serif;color:var(--red);white-space:nowrap}
+.dish p{margin:0;font-size:15px}
+.dish .tag{align-self:start;font-size:13px;font-weight:900;background:var(--soft);padding:3px 10px;border-radius:999px}
+.visit{background:var(--green);color:#fff}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.hours{display:grid;gap:8px;margin-top:24px}
+.hours div{display:flex;justify-content:space-between;gap:16px;border-bottom:2px dashed rgba(255,255,255,.4);padding-bottom:8px;font-weight:700}
+.hours b{white-space:nowrap}
+.map{background:var(--sun);border:3px solid var(--ink);border-radius:28px;aspect-ratio:4/3;position:relative;overflow:hidden;color:var(--ink)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{transform-box:fill-box;transform-origin:bottom center;animation:bounce 1.6s ease-in-out infinite}
+.map .addr{position:absolute;left:16px;bottom:16px;right:16px;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px 14px;font-weight:900}
+footer{background:var(--ink);color:var(--sun);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer p{margin:0}
+@keyframes drop{from{transform:translateY(-120%) rotate(-6deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{from{transform:scale(.3) rotate(-10deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes steam{0%{opacity:0;transform:translateY(20px)}30%{opacity:.9}100%{opacity:0;transform:translateY(-50px)}}
+@keyframes wobble{50%{transform:rotate(12deg)}}
+@keyframes turn{to{transform:rotate(360deg) scale(1.4)}}
+@keyframes scroll{to{transform:translateX(-50%)}}
+@keyframes card{from{opacity:0;transform:translateY(24px) rotate(2deg)}to{opacity:1;transform:none}}
+@keyframes bounce{50%{transform:translateY(-14px)}}
+@media (max-width:900px){.dishes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){nav ul{display:none}.hero .wrap,.visit .wrap{grid-template-columns:minmax(0,1fr)}.hero .copy{display:contents}.kick{order:1;justify-self:start}.hero h1{order:2}.bowl{order:3;max-width:400px}.hero p{order:4;margin-top:0}.ctas{order:5}.info{order:6}}
+@media (max-width:520px){.dishes{grid-template-columns:minmax(0,1fr)}.ctas .btn{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Mama Lucha</b><ul><li><a href="#menu">Menú</a></li><li><a href="#visitanos">Visítanos</a></li></ul></div></nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <div class="copy">
+      <span class="kick">Desde 1998 en Guayaquil</span>
+      <h1><span>El sabor</span><span>de la casa.</span></h1>
+      <p>Encebollado, bolones y secos como los hacía la abuela. Ven a comer o pide a domicilio por WhatsApp.</p>
+      <div class="ctas"><a class="btn red" href="https://wa.me/593967058751?text=Hola%2C%20vi%20la%20demo%20del%20restaurante%20en%20Pulso">Pedir por WhatsApp</a><a class="btn white" href="#menu">Ver el menú</a></div>
+      <div class="info"><span>Lun a Dom · 7:00 a 16:00</span><span>Urdesa Central</span></div>
+    </div>
+    <div class="bowl" aria-hidden="true">
+      <svg viewBox="0 0 500 420">
+        <path class="steam" d="M200 120c-20-25 20-40 0-70" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+        <path class="steam s2" d="M250 110c-20-25 20-40 0-70" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+        <path class="steam s3" d="M300 120c-20-25 20-40 0-70" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+        <ellipse cx="250" cy="390" rx="210" ry="24" fill="#2b1608" opacity=".18"/>
+        <ellipse cx="250" cy="190" rx="200" ry="56" fill="#c2551e" stroke="#2b1608" stroke-width="6"/>
+        <ellipse cx="250" cy="192" rx="176" ry="42" fill="#e9a13b"/>
+        <g fill="#fff" stroke="#2b1608" stroke-width="3"><ellipse cx="190" cy="185" rx="26" ry="10"/><ellipse cx="290" cy="198" rx="22" ry="9"/><ellipse cx="240" cy="176" rx="18" ry="7"/></g>
+        <g fill="#c94f7c"><path d="M160 200q12-10 24 0" stroke="#c94f7c" stroke-width="5" fill="none"/><path d="M300 180q12-10 24 0" stroke="#c94f7c" stroke-width="5" fill="none"/><path d="M230 205q12-10 24 0" stroke="#c94f7c" stroke-width="5" fill="none"/></g>
+        <g fill="#2f7a3d"><circle cx="210" cy="200" r="5"/><circle cx="270" cy="182" r="5"/><circle cx="320" cy="200" r="5"/><circle cx="175" cy="178" r="4"/></g>
+        <path d="M50 190q0 160 200 170q200-10 200-170" fill="#e4432e" stroke="#2b1608" stroke-width="6"/>
+        <path d="M80 250q170 60 340 0" fill="none" stroke="#ffc914" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="430" cy="320" r="58" fill="#d99a2b" stroke="#2b1608" stroke-width="6"/>
+        <g fill="#b0701a"><circle cx="410" cy="300" r="7"/><circle cx="448" cy="330" r="6"/><circle cx="420" cy="345" r="5"/></g>
+        <g class="lime"><circle cx="70" cy="330" r="40" fill="#7cc242" stroke="#2b1608" stroke-width="6"/><circle cx="70" cy="330" r="26" fill="#c9ec8c"/><path d="M70 304v52M44 330h52M52 312l36 36M88 312l-36 36" stroke="#7cc242" stroke-width="3"/></g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="strip" aria-hidden="true"><div class="t" id="strip"></div></div>
+
+<section class="menu band" id="menu">
+  <div class="wrap">
+    <div class="head"><h2>Nuestro menú</h2><div class="tabs" role="group" aria-label="Categorías" id="tabs"></div></div>
+    <div class="dishes" id="dishes" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="visit band" id="visitanos">
+  <div class="wrap">
+    <div>
+      <h2>Visítanos</h2>
+      <div class="hours">
+        <div><span>Lunes a viernes</span><b>7:00 – 16:00</b></div>
+        <div><span>Sábado y domingo</span><b>7:00 – 15:00</b></div>
+        <div><span>Domicilio</span><b>Hasta 5 km</b></div>
+      </div>
+      <p style="margin-top:24px"><a class="btn white" href="https://wa.me/593967058751?text=Hola%2C%20vi%20la%20demo%20del%20restaurante%20en%20Pulso">Reservar mesa</a></p>
+    </div>
+    <div class="map" aria-hidden="true">
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+        <rect width="400" height="300" fill="#ffc914"/>
+        <path d="M-10 90L410 140M120 -10L170 310M-10 230L410 210M300 -10L280 310" stroke="#fff" stroke-width="18"/>
+        <path d="M-10 90L410 140M120 -10L170 310M-10 230L410 210M300 -10L280 310" stroke="#2b1608" stroke-width="2" stroke-dasharray="10 10" opacity=".3"/>
+        <circle cx="330" cy="60" r="40" fill="#2f7a3d" opacity=".6"/>
+        <g class="pin"><path d="M220 160c-30 0-44-22-44-40a44 44 0 0 1 88 0c0 18-14 40-44 40z" transform="translate(0 0)" fill="#e4432e" stroke="#2b1608" stroke-width="5"/><circle cx="220" cy="118" r="14" fill="#fff"/></g>
+      </svg>
+      <div class="addr">Av. Víctor Emilio Estrada y Ficus, Urdesa</div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:24px"><div class="wrap"><p>La Sazón de Mama Lucha · Guayaquil</p><p>Demo creada por Pulso. Negocio, precios y dirección de ejemplo.</p></div></footer>
+
+<script>
+{
+  document.getElementById('strip').innerHTML = (t => t + t)(['Encebollado', 'Bolón mixto', 'Seco de pollo', 'Guatita', 'Jugo de naranjilla', 'Corvina frita'].map(x => `<span>${x}</span>`).join(''));
+  const menu = {
+    'Desayunos': [
+      ['Bolón mixto', '$3,50', 'Verde majado con queso y chicharrón, huevo frito y café pasado.', 'El favorito'],
+      ['Tigrillo', '$4,00', 'Verde, huevo, queso y cebolla salteados, con café o jugo.', ''],
+      ['Humita y café', '$2,50', 'Humita de choclo tierno al vapor, servida con café de Loja.', '']
+    ],
+    'Almuerzos': [
+      ['Encebollado', '$4,50', 'Caldo de albacora con yuca, curtido de cebolla, chifles y limón.', 'El favorito'],
+      ['Seco de pollo', '$5,50', 'Pollo en salsa de naranjilla y cerveza, con arroz, maduro y aguacate.', ''],
+      ['Guatita', '$5,00', 'En salsa de maní con papas, arroz y aguacate.', ''],
+      ['Corvina frita', '$7,50', 'Filete de corvina con arroz, menestra y patacones.', ''],
+      ['Caldo de bola', '$5,50', 'Bola de verde rellena en caldo de res con choclo y yuca.', 'Solo sábados'],
+      ['Menú del día', '$3,75', 'Sopa, segundo y jugo natural. Cambia cada día.', 'Económico']
+    ],
+    'Bebidas': [
+      ['Jugo de naranjilla', '$1,50', 'Natural, del día.', ''],
+      ['Morocho', '$1,75', 'Bebida espesa de maíz con leche y canela.', ''],
+      ['Colada morada', '$2,00', 'Con frutas, solo en noviembre.', 'Temporada']
+    ]
+  };
+  const tabs = document.getElementById('tabs'), dishes = document.getElementById('dishes');
+  const show = cat => {
+    tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === cat));
+    dishes.innerHTML = menu[cat].map(([n, p, d, t], i) => `
+      <article class="dish" style="animation-delay:${i * 70}ms">
+        <div class="top"><h3>${n}</h3><span class="p">${p}</span></div>
+        <p>${d}</p>${t ? `<span class="tag">${t}</span>` : ''}
+      </article>`).join('');
+  };
+  tabs.innerHTML = Object.keys(menu).map(c => `<button type="button" data-c="${c}" id="tab-${c}">${c}</button>`).join('');
+  tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.c); });
+  show('Almuerzos');
+}
+</script>
+</body>
+</html>

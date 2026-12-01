@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Navaja Barber Club</title>
+<meta name="description" content="Barbería en Quito: cortes, fades y barba. Reserva tu turno por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a sharp neighbourhood barbershop in Quito
+   IDEA the barber pole: red, white and black stripes turning forever
+   PICTURE a giant barber pole spinning beside condensed headline type, scissors snapping
+   COLOUR black ground, white, barber red, steel grey
+   TYPE Anton display + Inter text
+   LAYOUT laptop: huge stacked headline left, pole right; phone: headline, pole, buttons */
+:root{color-scheme:dark;--bg:#111;--ink:#f5f3ef;--red:#e8262f;--steel:#2a2a2a;--mute:#b9b4ac;--ease:cubic-bezier(.2,.9,.2,1.1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Inter",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,100px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;line-height:.95;margin:0}
+h2{font-size:clamp(44px,7vw,90px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;font-weight:800;text-decoration:none;border:2px solid var(--ink);transition:background .2s,color .2s,transform .2s var(--ease)}
+.btn:hover{transform:translateY(-3px)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.line:hover{background:var(--ink);color:var(--bg)}
+nav{padding:16px max(5vw,16px);border-bottom:1px solid var(--steel)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
+nav b{font:400 26px "Anton",sans-serif;letter-spacing:.02em}
+nav a.btn{min-height:42px;padding:0 18px;font-size:15px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(64px,10.5vw,150px)}
+.hero h1 span{display:block;overflow:hidden}
+.hero h1 span i{display:block;font-style:normal;animation:slide .9s var(--ease) both}
+.hero h1 span:nth-child(2) i{animation-delay:.1s;color:var(--red)}
+.hero h1 span:nth-child(3) i{animation-delay:.2s;-webkit-text-stroke:2px var(--ink);color:transparent}
+.hero .copy,.hero p,.hero .ctas{grid-column:1}
+.pole{grid-column:2;grid-row:1/4}
+.hero p{color:var(--mute);font-size:19px;max-width:28em;margin:24px 0 28px;animation:fade .7s .5s both}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;animation:fade .7s .65s both}
+.pole{justify-self:center;width:min(104px,22vw);display:flex;flex-direction:column;align-items:center;animation:rise 1s .2s var(--ease) both}
+.cap{width:120%;height:34px;border-radius:18px 18px 6px 6px;background:linear-gradient(90deg,#666,#ddd 40%,#777)}
+.glass{width:100%;aspect-ratio:1/3.2;border-radius:8px;overflow:hidden;position:relative;border:4px solid #888}
+.glass::before{content:"";position:absolute;inset:-100% 0 0;background:repeating-linear-gradient(-35deg,var(--red) 0 22px,#fff 22px 44px,#1b4fd6 44px 66px,#fff 66px 88px);animation:pole 2.2s linear infinite}
+.glass::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35),transparent 35%,rgba(255,255,255,.35) 55%,rgba(0,0,0,.35))}
+.cap.b{border-radius:6px 6px 18px 18px}
+.ticker{border-block:1px solid var(--steel);overflow:hidden;padding:14px 0}
+.ticker .t{display:flex;width:max-content;animation:scroll 20s linear infinite}
+.ticker span{font:400 clamp(24px,3vw,38px) "Anton",sans-serif;text-transform:uppercase;padding-right:34px;white-space:nowrap}
+.ticker span::after{content:"✂";padding-left:34px;color:var(--red)}
+.svc .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:start}
+.svc .intro p{color:var(--mute);max-width:24em}
+.list{border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;padding:18px 0;border-bottom:1px solid var(--steel);transition:padding .3s var(--ease),background .3s}
+.row:hover{padding-left:14px;background:var(--steel)}
+.row h3{font-size:28px;letter-spacing:.01em}
+.row .p{font:400 28px "Anton",sans-serif;color:var(--red);white-space:nowrap}
+.row p{grid-column:1/-1;margin:0;color:var(--mute);font-size:15px}
+.team .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.barber{background:var(--steel);overflow:hidden}
+.barber svg{display:block;width:100%;height:auto;background:var(--red)}
+.barber:nth-child(2) svg{background:#1b4fd6}.barber:nth-child(3) svg{background:#e9e3d8}
+.barber div{padding:18px 20px 22px}
+.barber h3{font-size:28px}
+.barber p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.book{background:var(--red);color:#fff}
+.book .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,5vw,64px);align-items:end}
+.book .btn{background:#111;border-color:#111;color:#fff}
+.hrs{display:grid;gap:8px;font-weight:600}
+.hrs div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:8px}
+.hrs b{white-space:nowrap}
+footer{font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer p{margin:0}
+@supports (animation-timeline:view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 70%}}
+@keyframes slide{from{transform:translateY(100%)}to{transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes rise{from{transform:translateY(60px) rotate(8deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes pole{to{transform:translateY(50%)}}
+@keyframes scroll{to{transform:translateX(-50%)}}
+@keyframes rv{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@media (max-width:860px){.svc .wrap,.book .wrap{grid-template-columns:minmax(0,1fr)}.team .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.hero .wrap{grid-template-columns:minmax(0,1fr) 72px}.pole{width:64px;grid-row:1}.hero p,.hero .ctas{grid-column:1/-1}.team .grid{grid-template-columns:minmax(0,1fr)}.ctas .btn{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>NAVAJA</b><a class="btn red" href="#reserva">Reservar</a></div></nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <div class="copy">
+      <h1><span><i>Corte</i></span><span><i>fino.</i></span><span><i>Sin cita.</i></span></h1>
+    </div>
+    <div class="pole" aria-hidden="true"><div class="cap"></div><div class="glass"></div><div class="cap b"></div></div>
+    <p>Barbería de barrio en La Floresta, Quito. Fades, cortes clásicos y arreglo de barba con navaja y toalla caliente.</p>
+    <div class="ctas"><a class="btn red" href="https://wa.me/593967058751?text=Hola%2C%20vi%20la%20demo%20de%20la%20barber%C3%ADa%20en%20Pulso">Reservar por WhatsApp</a><a class="btn line" href="#servicios">Ver precios</a></div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div class="t" id="ticker"></div></div>
+
+<section class="svc band" id="servicios">
+  <div class="wrap">
+    <div class="intro"><h2 class="rv">Servicios</h2><p>Todos los cortes incluyen lavado y peinado. Paga en efectivo, transferencia o tarjeta.</p></div>
+    <div class="list" id="list"></div>
+  </div>
+</section>
+
+<section class="team band" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="rv">El equipo</h2>
+    <div class="grid" id="team"></div>
+  </div>
+</section>
+
+<section class="book band" id="reserva">
+  <div class="wrap">
+    <div><h2>Tu turno, sin esperar.</h2><p style="margin:20px 0 26px;font-size:19px">Escríbenos, elige hora y barbero, y te confirmamos al momento.</p><a class="btn" href="https://wa.me/593967058751?text=Hola%2C%20vi%20la%20demo%20de%20la%20barber%C3%ADa%20en%20Pulso">Reservar por WhatsApp</a></div>
+    <div class="hrs"><div><span>Martes a viernes</span><b>10:00 – 20:00</b></div><div><span>Sábado</span><b>9:00 – 18:00</b></div><div><span>Domingo y lunes</span><b>Cerrado</b></div><div><span>Dirección</span><b>Av. Coruña y Lérida</b></div></div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:24px"><div class="wrap"><p>Navaja Barber Club · Quito</p><p>Demo creada por Pulso. Negocio, precios y equipo de ejemplo.</p></div></footer>
+
+<script>
+{
+  document.getElementById('ticker').innerHTML = (t => t + t)(['Fade', 'Barba', 'Clásico', 'Diseño', 'Toalla caliente', 'Cejas'].map(x => `<span>${x}</span>`).join(''));
+  const svc = [
+    ['Corte clásico', '$8', 'Tijera y máquina, el de siempre bien hecho. 30 min.'],
+    ['Fade o degradado', '$10', 'Skin, low, mid o high fade a tu gusto. 40 min.'],
+    ['Barba con navaja', '$7', 'Perfilado, toalla caliente y aceite. 25 min.'],
+    ['Corte + barba', '$15', 'El combo completo. 60 min.'],
+    ['Diseño o líneas', '$3', 'Agregado a cualquier corte.'],
+    ['Corte niño', '$6', 'Hasta 12 años.']
+  ];
+  document.getElementById('list').innerHTML = svc.map(([n, p, d]) => `<div class="row"><h3>${n}</h3><span class="p">${p}</span><p>${d}</p></div>`).join('');
+  const face = (skin, hair, beard) => `<svg viewBox="0 0 300 240" aria-hidden="true"><ellipse cx="150" cy="250" rx="110" ry="70" fill="#111"/><rect x="128" y="150" width="44" height="50" fill="${skin}"/><ellipse cx="150" cy="115" rx="56" ry="66" fill="${skin}"/><path d="M94 105q0-62 56-62t56 62q-10-30-56-30t-56 30z" fill="${hair}"/>${beard ? `<path d="M96 120q4 72 54 72t54-72q-10 30-54 32t-54-32z" fill="${hair}"/>` : ''}<circle cx="130" cy="112" r="5" fill="#111"/><circle cx="170" cy="112" r="5" fill="#111"/></svg>`;
+  const team = [
+    ['Andrés', 'Especialista en fades', face('#c68a5e', '#1a1a1a', true)],
+    ['Mateo', 'Cortes clásicos y tijera', face('#a8714b', '#2b1a0e', false)],
+    ['Dayana', 'Diseños y cortes de niños', face('#d9a27a', '#4a2a14', false)]
+  ];
+  document.getElementById('team').innerHTML = team.map(([n, r, s]) => `<article class="barber rv">${s}<div><h3>${n}</h3><p>${r}</p></div></article>`).join('');
+}
+</script>
+</body>
+</html>
