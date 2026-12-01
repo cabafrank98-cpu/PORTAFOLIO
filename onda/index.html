@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Onda Premium</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a loud, happy music-subscription landing page
+   IDEA a concert poster that is alive: flat colour blocks, shapes that dance to a beat
+   PICTURE a spinning record, sliding pills and an equalizer that bounces from the first second
+   COLOUR cobalt ground, lime, coral, pink, near-black ink, white
+   TYPE Archivo, its width axis stretching the headline as it lands
+   LAYOUT laptop: headline left, moving poster right; phone: headline, poster, button */
+:root{color-scheme:light;--blue:#2340ff;--lime:#d4ff3a;--coral:#ff5a3c;--pink:#ffb3dc;--ink:#111014;--paper:#fff;--ease:cubic-bezier(.2,.9,.2,1.15)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font:17px/1.55 "Archivo",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,110px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-weight:900;line-height:1.02;letter-spacing:-.03em;margin:0}
+h2{font-size:clamp(38px,6vw,76px);font-stretch:112%}
+h3{font-size:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border-radius:999px;font-weight:800;font-size:17px;text-decoration:none;border:0;cursor:pointer;transition:transform .25s var(--ease),background .2s}
+.btn:hover{transform:scale(1.06)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+.btn.lime{background:var(--lime);color:var(--ink)}
+.btn.dark{background:var(--ink);color:var(--paper)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+
+/* nav */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--blue);padding:14px max(5vw,16px,env(safe-area-inset-right,0px)) 14px max(5vw,16px,env(safe-area-inset-left,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--blue);z-index:11}
+nav .wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:24px;text-decoration:none;letter-spacing:-.03em}
+.logo svg{width:34px;height:34px}
+nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0;font-weight:600;font-size:15px}
+nav ul a{text-decoration:none;opacity:.85}
+nav ul a:hover{opacity:1;text-decoration:underline}
+nav .btn{min-height:42px;padding:0 20px;font-size:15px}
+
+/* hero */
+.hero{background:var(--blue);position:relative;overflow:hidden;padding-top:clamp(24px,4vw,60px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center}
+.hero h1{font-size:clamp(52px,8.6vw,124px);font-stretch:118%;line-height:.94}
+.hero h1 .w{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .w span{display:inline-block;animation:rise .9s var(--ease) both,stretch 1.4s var(--ease) both}
+.hero h1 .w:nth-child(2) span{animation-delay:.12s,.12s}
+.hero h1 .w:nth-child(3) span{animation-delay:.24s,.24s;color:var(--lime)}
+.lede{font-size:clamp(18px,1.6vw,21px);max-width:30em;margin:26px 0 30px;animation:fade .8s .5s both}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;animation:fade .8s .65s both}
+.fine{font-size:13px;opacity:.8;margin-top:16px;animation:fade .8s .8s both}
+.stage{position:relative;aspect-ratio:1;width:100%;max-width:600px;justify-self:end}
+.stage svg{width:100%;height:100%;overflow:visible}
+.stage .s{transform-box:fill-box;transform-origin:center}
+.disc{animation:pop 1s .1s var(--ease) both}
+.grooves{animation:spin 6s linear infinite}
+.pillA{animation:slideL 1s .35s var(--ease) both,bob 4s 1.4s ease-in-out infinite}
+.pillB{animation:slideR 1s .5s var(--ease) both,bob 5s 1.5s ease-in-out infinite reverse}
+.quarter{animation:swing 1.1s .25s var(--ease) both}
+.star{animation:pop .8s .7s var(--ease) both,spin 14s 1.5s linear infinite}
+.eq rect{transform-box:fill-box;transform-origin:bottom;animation:eq 1s ease-in-out infinite alternate}
+
+/* marquee */
+.marquee{background:var(--lime);color:var(--ink);overflow:hidden;padding:18px 0;transform:rotate(-1.5deg);margin:-14px -2vw 0;position:relative;z-index:2}
+.marquee .track{display:flex;width:max-content;animation:scroll 22s linear infinite}
+.marquee span{font-weight:900;font-size:clamp(24px,3.4vw,42px);font-stretch:120%;letter-spacing:-.02em;padding-right:44px;white-space:nowrap}
+.marquee span::after{content:"✺";padding-left:44px;color:var(--coral)}
+
+/* benefits */
+.benefits{background:var(--ink)}
+.benefits h2{max-width:13em;margin-bottom:clamp(32px,5vw,60px)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tile{border-radius:28px;padding:28px 24px 30px;color:var(--ink);display:flex;flex-direction:column;gap:12px;transition:transform .35s var(--ease)}
+.tile:hover{transform:translateY(-8px) rotate(-1deg)}
+.tile p{margin:0;font-size:16px}
+.tile svg{width:72px;height:72px;margin-bottom:8px}
+.t1{background:var(--lime)}.t2{background:var(--pink)}.t3{background:var(--coral)}.t4{background:var(--paper)}
+.tile .ico{transform-box:fill-box;transform-origin:center;animation:spin 8s linear infinite}
+.tile .hop{animation:bob 1.6s ease-in-out infinite}
+
+/* plans */
+.plans{background:var(--pink);color:var(--ink)}
+.plans .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.plans .head p{max-width:24em;margin:0;font-size:18px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
+.card{background:var(--paper);border-radius:28px;padding:28px 24px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden;transition:transform .35s var(--ease)}
+.card:hover{transform:translateY(-10px)}
+.card .top{height:10px;border-radius:999px;margin:-6px 0 6px;width:56px}
+.card .tag{position:absolute;top:22px;right:20px;background:var(--lime);font-weight:800;font-size:13px;padding:5px 12px;border-radius:999px}
+.price{font-size:44px;font-weight:900;letter-spacing:-.03em;font-stretch:110%;white-space:nowrap;line-height:1}
+.price small{font-size:15px;font-weight:600;letter-spacing:0}
+.card .after{font-size:14px;opacity:.75;margin-top:-6px}
+.card ul{list-style:none;padding:0;margin:4px 0 8px;display:grid;gap:9px;font-size:15px;flex:1}
+.card li{display:flex;gap:10px}
+.card li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.5L13 6.5' fill='none' stroke='%23d4ff3a' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E")}
+.card .btn{width:100%}
+.card.feat{background:var(--ink);color:var(--paper)}
+.card.feat li::before{background-color:var(--lime);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.5L13 6.5' fill='none' stroke='%23111014' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E")}
+.note{font-size:13px;margin-top:24px;opacity:.8}
+
+/* faq */
+.faq{background:var(--paper);color:var(--ink)}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px)}
+details{border-bottom:2px solid var(--ink);padding:20px 0}
+summary{font-weight:800;font-size:20px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:28px;line-height:.9;transition:transform .3s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:12px 0 0;max-width:36em}
+
+/* closing */
+.close{background:var(--coral);color:var(--ink);position:relative;overflow:hidden;text-align:left}
+.close h2{font-size:clamp(46px,9vw,140px);font-stretch:120%;max-width:9em}
+.close .ctas{margin-top:32px;animation:none}
+.close .ring{position:absolute;right:-8vw;top:50%;width:min(46vw,520px);aspect-ratio:1;translate:0 -50%;border-radius:50%;background:repeating-radial-gradient(circle,var(--ink) 0 2px,transparent 2px 14px);opacity:.9;animation:spin 18s linear infinite;pointer-events:none}
+.close .wrap{position:relative;z-index:1}
+footer{background:var(--ink);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer p{margin:0;opacity:.8}
+
+/* scroll-driven entrances (only where supported; content is visible otherwise) */
+@supports (animation-timeline:view()){
+  .rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+  .grid4 .rv:nth-child(2),.cards .rv:nth-child(2){animation-range:entry 5% entry 80%}
+  .grid4 .rv:nth-child(3),.cards .rv:nth-child(3){animation-range:entry 10% entry 90%}
+  .grid4 .rv:nth-child(4),.cards .rv:nth-child(4){animation-range:entry 15% entry 100%}
+  .grow{animation:grow linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+}
+
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+@keyframes stretch{from{font-stretch:62%}to{font-stretch:118%}}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pop{from{transform:scale(0) rotate(-90deg)}to{transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes slideL{from{transform:translateX(-120%) rotate(-30deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes slideR{from{transform:translateX(120%) rotate(30deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes swing{from{transform:rotate(-180deg) scale(.3)}to{transform:none}}
+@keyframes bob{50%{transform:translateY(-14px)}}
+@keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+@keyframes scroll{to{transform:translateX(-50%)}}
+@keyframes rv{from{opacity:0;transform:translateY(60px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes grow{from{font-stretch:62%;letter-spacing:-.06em}to{font-stretch:120%}}
+
+@media (max-width:980px){.grid4,.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  nav ul{display:none}
+  nav .btn{margin-left:auto}
+  .hero .wrap,.faq .wrap{grid-template-columns:minmax(0,1fr)}
+  .stage{max-width:440px;justify-self:center;margin-top:-8px}
+  .hero .copy{display:contents}
+  .hero h1{order:1}.stage{order:2}.lede{order:3;margin-top:0}.ctas{order:4}.fine{order:5}
+  .close .ring{opacity:.25}
+}
+@media (max-width:520px){.grid4,.cards{grid-template-columns:minmax(0,1fr)}.ctas .btn{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Principal">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#d4ff3a"/><path d="M8 19c3-6 6 6 9 0s6 6 9 0" fill="none" stroke="#111014" stroke-width="3" stroke-linecap="round"/></svg>Onda</a>
+    <ul><li><a href="#ventajas">Ventajas</a></li><li><a href="#planes">Planes</a></li><li><a href="#preguntas">Preguntas</a></li></ul>
+    <a class="btn lime" href="#planes">Empezar</a>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div class="copy">
+      <h1><span class="w"><span>Música</span></span><span class="w"><span>sin</span></span><span class="w"><span>pausas.</span></span></h1>
+      <p class="lede">Sin anuncios, sin conexión y en el orden que tú quieras. Prueba Onda Premium un mes gratis y cancela cuando quieras.</p>
+      <div class="ctas"><a class="btn lime" href="#planes">Probar 1 mes por $0</a><a class="btn ghost" href="#planes">Ver todos los planes</a></div>
+      <p class="fine">Solo para usuarios nuevos. Luego $5,99 al mes.</p>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <svg viewBox="0 0 500 500">
+        <g class="s quarter"><path d="M500 260 A240 240 0 0 0 260 500 L500 500Z" fill="#ff5a3c"/></g>
+        <g class="s disc">
+          <circle cx="230" cy="220" r="185" fill="#111014"/>
+          <g class="s grooves">
+            <circle cx="230" cy="220" r="160" fill="none" stroke="#2b2a33" stroke-width="2" stroke-dasharray="60 14"/>
+            <circle cx="230" cy="220" r="135" fill="none" stroke="#2b2a33" stroke-width="2" stroke-dasharray="40 10"/>
+            <circle cx="230" cy="220" r="110" fill="none" stroke="#2b2a33" stroke-width="2" stroke-dasharray="80 18"/>
+            <path d="M230 50 A170 170 0 0 1 380 130" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="230" cy="220" r="70" fill="#d4ff3a"/>
+            <path d="M190 228c13-22 26 22 40 0s27 22 40 0" fill="none" stroke="#111014" stroke-width="8" stroke-linecap="round"/>
+          </g>
+          <circle cx="230" cy="220" r="7" fill="#111014"/>
+        </g>
+        <g class="s pillA"><rect x="-10" y="380" width="230" height="78" rx="39" fill="#ffb3dc"/><text x="105" y="430" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="30" fill="#111014">sin anuncios</text></g>
+        <g class="s pillB"><rect x="330" y="20" width="160" height="64" rx="32" fill="#ffffff"/><text x="410" y="61" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="26" fill="#111014">offline</text></g>
+        <g class="s star"><path d="M440 190l12 30 32 4-24 21 7 32-27-17-27 17 7-32-24-21 32-4z" fill="#d4ff3a"/></g>
+        <g class="eq" transform="translate(300 330)" id="eq"></g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section class="benefits band" id="ventajas">
+  <div class="wrap">
+    <h2 class="grow">Todo lo que cambia cuando pasas a Premium</h2>
+    <div class="grid4">
+      <article class="tile t1 rv"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="#111014"/><path class="ico" d="M36 14v44M14 36h44" stroke="#d4ff3a" stroke-width="8" stroke-linecap="round" transform="rotate(45 36 36)"/></svg><h3>Cero anuncios</h3><p>Escucha horas seguidas sin que nadie interrumpa tu canción favorita.</p></article>
+      <article class="tile t2 rv"><svg viewBox="0 0 72 72" aria-hidden="true"><rect x="10" y="6" width="52" height="60" rx="12" fill="#111014"/><path class="hop" d="M36 20v26m-11-10l11 11 11-11" fill="none" stroke="#ffb3dc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Descarga y viaja</h3><p>Guarda hasta 10.000 canciones y escúchalas sin datos ni señal.</p></article>
+      <article class="tile t3 rv"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="#111014"/><path class="hop" d="M20 36h32M42 26l10 10-10 10" fill="none" stroke="#ff5a3c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Salta lo que quieras</h3><p>Sin límite de saltos. Elige cualquier canción, en cualquier orden.</p></article>
+      <article class="tile t4 rv"><svg viewBox="0 0 72 72" aria-hidden="true"><rect x="6" y="6" width="60" height="60" rx="16" fill="#2340ff"/><g class="ico"><circle cx="36" cy="36" r="18" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="20 8"/></g></svg><h3>Calidad alta</h3><p>Sonido nítido hasta 320 kbps, en el móvil, el coche o la tele.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="plans band" id="planes">
+  <div class="wrap">
+    <div class="head"><h2 class="grow">Elige tu plan</h2><p>Todos incluyen un mes gratis para usuarios nuevos. Sin permanencia: cancelas en dos toques.</p></div>
+    <div class="cards" id="cards"></div>
+    <p class="note">Marca, precios y condiciones de ejemplo para esta demostración.</p>
+  </div>
+</section>
+
+<section class="faq band" id="preguntas">
+  <div class="wrap">
+    <h2 class="grow">Preguntas frecuentes</h2>
+    <div>
+      <details open><summary>¿Cómo funciona el mes gratis?</summary><p>Activas el plan, disfrutas 30 días sin pagar y, si no cancelas antes, se cobra la tarifa mensual del plan que elegiste.</p></details>
+      <details><summary>¿Puedo cancelar cuando quiera?</summary><p>Sí. Desde tu cuenta, en cualquier momento. Mantienes Premium hasta el final del periodo que ya pagaste.</p></details>
+      <details><summary>¿En qué dispositivos funciona?</summary><p>Móvil, tablet, computador, navegador, televisores inteligentes, consolas y altavoces conectados.</p></details>
+      <details><summary>¿Cómo se verifica el plan Estudiantes?</summary><p>Con tu correo institucional o un certificado de matrícula vigente. Se renueva cada 12 meses.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="close band">
+  <div class="ring" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2 class="grow">Sube el volumen.</h2>
+    <div class="ctas"><a class="btn dark" href="#planes">Probar 1 mes por $0</a></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#d4ff3a"/><path d="M8 19c3-6 6 6 9 0s6 6 9 0" fill="none" stroke="#111014" stroke-width="3" stroke-linecap="round"/></svg>Onda</a>
+    <p>hola@onda-ejemplo.com · +57 300 555 0123</p>
+    <p>© 2026 Onda. Sitio de demostración.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const eq = document.getElementById('eq');
+  const bars = [70, 110, 90, 140, 60, 120, 85];
+  eq.innerHTML = bars.map((h, i) =>
+    `<rect x="${i * 24}" y="${150 - h}" width="16" height="${h}" rx="8" fill="${i % 2 ? '#ffffff' : '#d4ff3a'}" style="animation-duration:${0.45 + (i * 37 % 7) / 10}s;animation-delay:${-i * 0.13}s"/>`
+  ).join('');
+
+  const words = ['Sin anuncios', 'Escucha offline', 'Saltos ilimitados', 'Calidad alta', '1 mes por $0'];
+  const half = words.map(w => `<span>${w}</span>`).join('');
+  document.getElementById('track').innerHTML = half + half;
+
+  const plans = [
+    { name: 'Individual', price: '$0', after: 'Luego $5,99/mes', color: '#d4ff3a', feats: ['1 cuenta Premium', 'Cancela cuando quieras', 'Descargas sin límite'] },
+    { name: 'Dúo', price: '$0', after: 'Luego $7,99/mes', color: '#ffb3dc', feats: ['2 cuentas Premium', 'Mezcla compartida', 'Para quienes viven juntos'], feat: true },
+    { name: 'Familiar', price: '$0', after: 'Luego $9,99/mes', color: '#ff5a3c', feats: ['Hasta 6 cuentas', 'Control parental', 'Lista familiar'] },
+    { name: 'Estudiantes', price: '$0', after: 'Luego $2,99/mes', color: '#2340ff', feats: ['1 cuenta verificada', '50% de descuento', 'Renovación anual'] }
+  ];
+  document.getElementById('cards').innerHTML = plans.map(p => `
+    <article class="card rv${p.feat ? ' feat' : ''}">
+      ${p.feat ? '<span class="tag">Más elegido</span>' : ''}
+      <span class="top" style="background:${p.color}"></span>
+      <h3>${p.name}</h3>
+      <div class="price">${p.price} <small>1 mes</small></div>
+      <div class="after">${p.after}</div>
+      <ul>${p.feats.map(f => `<li>${f}</li>`).join('')}</ul>
+      <a class="btn ${p.feat ? 'lime' : 'dark'}" href="#top">Probar gratis</a>
+    </article>`).join('');
+}
+</script>
+</body>
+</html>
