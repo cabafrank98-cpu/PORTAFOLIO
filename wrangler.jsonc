@@ -1,0 +1,8 @@
+{
+  // Sitio estático: Cloudflare publica todo lo que está en la carpeta "public".
+  "name": "pulsoec",
+  "compatibility_date": "2026-06-01",
+  "assets": {
+    "directory": "./public"
+  }
+}

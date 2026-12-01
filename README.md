@@ -1,8 +1,9 @@
 # Pulso: diseño web con movimiento
 
-Sitio de portafolio de Pulso.
+Sitio de portafolio de Pulso, publicado en Cloudflare (Worker `pulsoec`).
 
-- `index.html`: página principal (portafolio, paquetes, mantenimiento y contacto).
-- `onda/`: proyecto de ejemplo "Onda Premium".
+- `public/index.html`: página principal (portafolio, paquetes, mantenimiento y contacto).
+- `public/onda/`: proyecto de ejemplo "Onda Premium".
+- `wrangler.jsonc`: le dice a Cloudflare que publique la carpeta `public`.
 
-Sitio estático: no necesita compilación. En Cloudflare Pages, el directorio de salida es la raíz (`/`) y el comando de compilación queda vacío.
+Sitio estático: no necesita compilación. Cada cambio en la rama `main` se publica solo.
